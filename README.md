@@ -36,6 +36,7 @@ Press N to add a story, P to plan or Escape to dismiss a dialog. The app saves o
 ## Verification
 
 - `npm test` checks TypeScript and the planning, import and request logic.
+- `npm run test:e2e` starts the production build on port 4175. It needs an installed Edge or Chrome browser. Set `BROWSER_PATH` to override detection. The runner uses an isolated browser profile, serves actual Next.js responses at a test origin, blocks external traffic and saves screenshots under `test-results/`. It initializes the bundled SDK without an extension and then with a test wallet. The test wallet handles chat requests locally, including cancellation, invalid output, review and disconnect checks. No provider account is used.
 - For a live acceptance check, open the app in a regular browser. Type a test requirement, connect an account and return to the planner. Confirm the requirement survived before choosing Generate. Review and edit a draft, then save it once. Test stopping a second generation, reloading and disconnecting. Repeat on a phone to verify the handoff.
 
 Independent application prototype by John Kehinde, developed with AI assistance. SprintPilot is not affiliated with TensorPass.

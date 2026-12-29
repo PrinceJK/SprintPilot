@@ -12,6 +12,7 @@
     "start": "next start -H 127.0.0.1 -p 4173",
     "typecheck": "tsc --noEmit",
     "test": "npm run typecheck && node --test tests/*.test.mjs",
+    "test:e2e": "node tests/browser.mjs",
     "verify:sdk": "node tests/sdk.mjs"
   },
   "dependencies": {
