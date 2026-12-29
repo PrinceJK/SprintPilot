@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
 
+import { assertRelease } from "./production.mjs";
 import { server } from "./server.mjs";
 import { openWorkspace } from "./route.mjs";
 import { initial } from "../lib/planner.ts";
@@ -99,6 +100,7 @@ const file = async (data) =>
     )}],'backup.json',{type:'application/json'}),dt=new DataTransfer();dt.items.add(file);const el=document.querySelector('#importFile');el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}))})()`
   );
 try {
+  if (process.env.GITHUB_SHA) await assertRelease(b, process.env.GITHUB_SHA);
   await action("connect");
   await exists(act("openrouter"));
   await exists(act("wallet"));
