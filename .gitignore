@@ -9,4 +9,5 @@ next-env.d.ts
 .vercel/
 *.mp4
 !docs/SprintPilot.mp4
+!docs/SprintPilot-Live.mp4
 test-results/
