@@ -2,7 +2,7 @@
 
 Plan a sprint from a short requirement, review AI suggestions before they enter the backlog, and draft release notes from completed work.
 
-[Download the captioned screen recording](docs/SprintPilot.mp4) · [Read the mobile onboarding assessment](PRODUCT.md) · [Try the sample sprint](#one-minute-walkthrough)
+[Open SprintPilot](https://sprint-pilot-mauve.vercel.app/) · [Download the captioned screen recording](docs/SprintPilot.mp4) · [Read the mobile onboarding assessment](PRODUCT.md) · [Try the sample sprint](#one-minute-walkthrough)
 
 ![Atlas Mobile sprint with 13 of 26 points complete and two stories waiting on dependencies](docs/sprint-overview.png)
 
@@ -44,6 +44,14 @@ The npm build bundles `@tensorpass/aiconnect@0.1.30`. Use `npm run verify:sdk` t
 5. Open **Release notes**. Only completed stories in the sprint are included. Edited notes persist until rebuilt. Export the workspace from **Settings**.
 
 Press N to add a story, P to plan or Escape to dismiss a dialog. If sign-in opens another browser, **Copy requirement** lets you take your text with you. **Resume draft** restores the requirement when you return to the original browser. The app saves one workspace and the last unfinished requirement in the browser. Different devices, profiles and origins have separate storage. JSON exports include workspace data and notes but exclude the requirement and AI credentials. There is no cloud sync, analytics or shared team account.
+
+## Vercel delivery
+
+Vercel creates previews for branches through its GitHub integration. On `main`, Vercel builds the production candidate while [GitHub Actions](https://github.com/PrinceJK/SprintPilot/actions/workflows/ci.yml) runs **Tests** and **Build**. Both jobs are blocking checks under **Project Settings → Build and Deployment → Deployment Checks**. Keep automatic domain assignment enabled and the job names in sync with the Vercel settings.
+
+After both checks pass, **Verify Vercel production** waits up to seven minutes for [the public app](https://sprint-pilot-mauve.vercel.app/) to serve the expected commit and render the sprint overview in Chrome. The page reads its revision from Vercel’s `VERCEL_GIT_COMMIT_SHA` at build time. Leave this verification job out of the blocking checks because it runs after promotion.
+
+If verification fails, compare the current production deployment with the commit in Actions. Check the Vercel deployment logs and system environment variables, then rerun the failed job. A failed verification does not roll back a release automatically. No Vercel access token or separate deployment hook is needed.
 
 ## Verification
 
