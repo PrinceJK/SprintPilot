@@ -128,8 +128,17 @@ try {
   await action("example");
   const brief = await run("document.querySelector('#brief').value");
 
+  // A returning planner should keep the exact input without sending it during sign-in.
+  await action("connect:plan");
+  await wait("document.querySelector('dialog')?.innerText.includes('Copy requirement')");
+  await screenshot("mobile-handoff");
+  assert.equal(await run("location.href.includes(encodeURIComponent(" + JSON.stringify(brief) + "))"), false);
+  await action("back");
+  await exists("#brief");
+  assert.equal(await run("document.querySelector('#brief').value"), brief);
   await action("close");
   await navigate();
+  await wait("document.querySelector('.actions .primary')?.textContent.includes('Resume')");
   await action("plan:stories");
   assert.equal(await run("document.querySelector('#brief').value"), brief);
   assert.equal(
