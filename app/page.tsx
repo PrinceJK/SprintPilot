@@ -350,7 +350,7 @@ export default function Page() {
                 onClick={() => plan(page === 3 ? "notes" : "stories")}
               >
                 <Sparkles size={17} />
-                {page === 3 ? "Draft with AI" : "Plan with AI"}
+                {page === 3 ? "Draft with AI" : brief.trim() ? "Resume draft" : "Plan with AI"}
               </button>
             </div>
           </div>
@@ -486,6 +486,7 @@ export default function Page() {
           {modal.kind === "connect" && (
             <Connect
               ai={ai}
+              brief={modal.resume === "stories" ? brief : ""}
               back={() => (modal.resume ? plan(modal.resume) : close())}
               resume={!!modal.resume}
             />

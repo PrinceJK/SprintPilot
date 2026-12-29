@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Plug, Unplug, ArrowUpRight, Smartphone } from "lucide-react";
+import { Plug, Unplug, Copy, ArrowUpRight, Smartphone } from "lucide-react";
 import type { AiConnect as Client, ConnectionState as State } from "@tensorpass/aiconnect";
 import { loadClient } from "../lib/sdk";
 export function useConnection() {
@@ -54,14 +54,17 @@ export function useConnection() {
 export type Connection = ReturnType<typeof useConnection>;
 export function Connect({
   ai,
+  brief,
   back,
   resume,
 }: {
   ai: Connection;
+  brief: string;
   back: () => void;
   resume: boolean;
 }) {
   const { client, state, error, connected, run } = ai;
+  const [copy, setCopy] = useState("");
   const route = client?.walletRoute;
   const status = {
     checking: "Looking for AI Wallet…",
@@ -85,6 +88,32 @@ export function Connect({
           <small>{error || status}</small>
         </div>
       </div>
+      {!connected && brief.trim() && (
+        <div className="tw-mb-5 tw-rounded-xl tw-bg-slate-50 tw-p-4">
+          <small>
+            Another browser may open during sign-in. Copy your requirement so you can paste it
+            there, or return here to resume.
+          </small>
+          <button
+            className="link"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(brief);
+                setCopy("Copied");
+              } catch {
+                setCopy("Select the text and copy it manually.");
+              }
+            }}
+          >
+            <Copy size={15} />
+            Copy requirement
+          </button>
+          <small role="status">{copy}</small>
+          {copy && copy !== "Copied" && (
+            <textarea readOnly value={brief} onFocus={(e) => e.target.select()} />
+          )}
+        </div>
+      )}
       <div className="choices">
         {!client ? (
           error && (
@@ -153,7 +182,7 @@ export function Connect({
       <p>Use non-confidential requirements. Your AI provider may charge for usage.</p>
       <footer>
         <button className="primary" data-act="back" onClick={back}>
-          {resume ? "Return to planner" : "Done"}
+          {resume ? "Resume draft" : "Done"}
         </button>
       </footer>
     </>

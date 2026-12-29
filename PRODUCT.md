@@ -16,13 +16,13 @@ The risk is a hypothesis from the documented flows and the prototype. I have not
 
 SprintPilot separates editable local templates from AI generation. The last requirement is saved in the originating browser when storage is available. The user reviews drafts before adding them. A failed generation leaves the backlog unchanged. Local templates, JSON transfer and same-browser recovery are usable without a provider.
 
-For a cross-browser handoff, I would first test a short message that names the destination and offers **Copy requirement** before leaving. On return, show **Resume draft** when the original draft is accessible. Offer a paste field when it is not. Keep the content out of analytics and URLs. Do not copy anything without a user action.
+The connection dialog offers **Copy requirement** when a sign-in may open another browser. On return, **Resume draft** reopens the saved requirement in the original browser. In a different browser, the user can paste it into the requirements field. Copying requires a click. The requirement stays out of analytics and URLs.
 
 ## How I would test it
 
 Recruit five first-time users across Android Chrome and iPhone Safari. Ask each to turn one checkout requirement into a saved story. Repeat with a cancelled sign-in. Observe where they hesitate, whether they recover their words and whether they can distinguish AI output from templates.
 
-If recovery is a recurring problem, compare the current experience with the proposed handoff message. Measure the share of first-time mobile users who start connecting and save an AI-assisted story within ten minutes. Track time to first saved story, sign-in cancellations and duplicate stories separately. Count local templates separately to avoid inflating AI activation. Establish a baseline before choosing a numerical target. No tracking is installed in the prototype.
+If recovery is a recurring problem, compare the new handoff message and resume action against a version without those prompts. Measure the share of first-time mobile users who start connecting and save an AI-assisted story within ten minutes. Track time to first saved story, sign-in cancellations and duplicate stories separately. Count local templates separately to avoid inflating AI activation. Establish a baseline before choosing a numerical target. No tracking is installed in the prototype.
 
 ## What I would defer
 
