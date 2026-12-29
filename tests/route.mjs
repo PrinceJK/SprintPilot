@@ -30,17 +30,19 @@ async function intercept({ listeners, send }) {
 export async function openWorkspace() {
   const { browser } = await import("./edge.mjs");
   for (let attempt = 1; ; attempt++) {
-    const b = await browser();
+    let b;
     try {
+      b = await browser();
       await intercept(b);
       await new Promise((resolve) => setTimeout(resolve, 350));
       await b.send("Page.navigate", { url: "https://sprintpilot.test/" });
       await b.wait("!!document.querySelector('.hero')");
       return b;
     } catch (err) {
-      await b.close();
-      if (attempt >= 3 || err.message !== "Timeout Page.navigate") throw err;
-      console.log("Retrying initial browser navigation with a fresh test profile");
+      await b?.close();
+      const startupTimeout = /^Timeout (Runtime\.enable|Page\.enable|Page\.navigate)$/.test(err.message);
+      if (attempt >= 3 || !startupTimeout) throw err;
+      console.log("Retrying browser startup with a fresh test profile");
     }
   }
 }
