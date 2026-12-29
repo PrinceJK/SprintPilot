@@ -1,6 +1,16 @@
 # SprintPilot
 
-A product manager can turn a short requirement into editable stories, decide what fits in a sprint and draft release notes when the team finishes. The sample workspace follows a mobile checkout team. [Product assessment](PRODUCT.md) explains the mobile sign-in experiment.
+Plan a sprint from a short requirement, review AI suggestions before they enter the backlog, and draft release notes from completed work.
+
+[Download the 36-second walkthrough](docs/SprintPilot.mp4) · [Read the mobile onboarding assessment](PRODUCT.md) · [Try the sample sprint](#one-minute-walkthrough)
+
+![Atlas Mobile sprint with 13 of 26 points complete and two stories waiting on dependencies](docs/sprint-overview.png)
+
+## What to look for
+
+In the sample checkout sprint, SP-126 needs a saved payment method before the team can finish the payment error flow. Move SP-124 to **Done**. The dependency warning clears, the sprint total updates and the completed story appears in the release notes.
+
+The recording follows the local template path. For an AI draft, connect an account through TensorPass, enter a requirement and choose **Generate**. Review the result, change the acceptance criteria and decide whether to add it to the sprint. Cancelling leaves the backlog unchanged.
 
 ## Local setup
 
@@ -31,12 +41,13 @@ The npm build bundles `@tensorpass/aiconnect@0.1.30`. Use `npm run verify:sdk` t
 4. On **Sprint board** move SP-124 to Done. SP-126 loses its dependency warning. Drag cards or use their status menus.
 5. Open **Release notes**. Only completed stories in the sprint are included. Edited notes persist until rebuilt. Export the workspace from **Settings**.
 
-Press N to add a story, P to plan or Escape to dismiss a dialog. The app saves one workspace and the last unfinished requirement in the browser. Different devices, profiles and origins have separate storage. JSON exports include workspace data and notes but exclude the requirement and AI credentials. There is no cloud sync, analytics or shared team account.
+Press N to add a story, P to plan or Escape to dismiss a dialog. If sign-in opens another browser, **Copy requirement** lets you take your text with you. **Resume draft** restores the requirement when you return to the original browser. The app saves one workspace and the last unfinished requirement in the browser. Different devices, profiles and origins have separate storage. JSON exports include workspace data and notes but exclude the requirement and AI credentials. There is no cloud sync, analytics or shared team account.
 
 ## Verification
 
 - `npm test` checks TypeScript and the planning, import and request logic.
 - `npm run test:e2e` starts the production build on port 4175. It needs an installed Edge or Chrome browser. Set `BROWSER_PATH` to override detection. The runner uses an isolated browser profile, serves actual Next.js responses at a test origin, blocks external traffic and saves screenshots under `test-results/`. It initializes the bundled SDK without an extension and then with a test wallet. The test wallet handles chat requests locally, including cancellation, invalid output, review and disconnect checks. No provider account is used.
+- `npm run demo` records the local template workflow to `SprintPilot.mp4` using FFmpeg and the same browser harness.
 - For a live acceptance check, open the app in a regular browser. Type a test requirement, connect an account and return to the planner. Confirm the requirement survived before choosing Generate. Review and edit a draft, then save it once. Test stopping a second generation, reloading and disconnecting. Repeat on a phone to verify the handoff.
 
 Independent application prototype by John Kehinde, developed with AI assistance. SprintPilot is not affiliated with TensorPass.
