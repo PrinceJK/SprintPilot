@@ -1,19 +1,32 @@
 {
   "name": "sprintpilot",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
-    "build": "node build.cjs --bundle",
-    "preview": "node build.cjs",
-    "start": "node serve.cjs",
-    "test": "node test.cjs"
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start -H 127.0.0.1 -p 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && node --test tests/*.test.mjs",
+    "verify:sdk": "node tests/sdk.mjs"
   },
   "dependencies": {
-    "@tensorpass/aiconnect": "0.1.30"
+    "@tensorpass/aiconnect": "0.1.30",
+    "lucide-react": "1.37.0",
+    "next": "16.2.11",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "esbuild": "^0.27.0",
-    "lucide": "1.8.0",
-    "playwright": "^1.56.0"
+    "@types/node": "22.13.10",
+    "@types/react": "19.0.10",
+    "@types/react-dom": "19.0.4",
+    "postcss": "8.5.23",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3"
   }
 }
