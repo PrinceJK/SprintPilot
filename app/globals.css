@@ -1,3 +1,4 @@
+@tailwind components;
 * {
   box-sizing: border-box;
 }
@@ -8,11 +9,7 @@
   --accent: #6244e7;
   --wash: #f0edff;
   --page: #f8f9fd;
-  font:
-    14px/1.5 "Inter",
-    "Segoe UI",
-    Arial,
-    sans-serif;
+  font: 14px/1.5 "Inter", "Segoe UI", Arial, sans-serif;
   color: var(--ink);
   background: var(--page);
   font-synthesis: none;
@@ -58,8 +55,7 @@ footer,
 .aiinfo,
 .tabs,
 .boardInfo {
-  display: flex;
-  align-items: center;
+  @apply tw-flex tw-items-center;
   gap: 9px;
 }
 button,
@@ -71,9 +67,7 @@ a {
   text-decoration: none;
   line-height: 1.35;
   justify-content: center;
-  transition:
-    background 0.14s,
-    color 0.14s;
+  transition: background 0.14s, color 0.14s;
   white-space: nowrap;
 }
 button:hover,
@@ -138,11 +132,8 @@ dialog p,
   font-weight: 600;
 }
 .primary {
-  background: var(--accent);
-  color: white;
-  box-shadow:
-    0 2px 4px #30217c1a,
-    inset 0 1px #ffffff30;
+  @apply tw-bg-accent tw-text-white;
+  box-shadow: 0 2px 4px #30217c1a, inset 0 1px #ffffff30;
 }
 .primary:hover {
   background: #5035ce;
@@ -197,8 +188,7 @@ a:hover {
 aside {
   display: flex;
   flex-direction: column;
-  position: fixed;
-  inset: 0 auto 0 0;
+  @apply tw-fixed tw-inset-y-0 tw-left-0;
   width: var(--rail);
   background: white;
   border-right: 1px solid var(--line);
@@ -384,9 +374,8 @@ main {
 .hero {
   background: #eeebff;
   border: 1px solid #e1ddfa;
-  position: relative;
+  @apply tw-relative tw-overflow-hidden;
   border-radius: 17px;
-  overflow: hidden;
   min-height: 205px;
   display: flex;
   align-items: center;
@@ -599,9 +588,7 @@ article {
   gap: 20px;
 }
 .ringbox {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  @apply tw-flex tw-flex-col tw-items-center;
   gap: 20px;
   padding: 4px 23px 19px;
 }
@@ -609,11 +596,7 @@ article {
   border-radius: 50%;
   height: 148px;
   width: 148px;
-  background: conic-gradient(
-    #22b28b 0 var(--a),
-    #7357f0 var(--a) var(--b),
-    #e2e5ee var(--b)
-  );
+  background: conic-gradient(#22b28b 0 var(--a), #7357f0 var(--a) var(--b), #e2e5ee var(--b));
   display: grid;
   place-items: center;
   position: relative;
@@ -725,8 +708,7 @@ article {
   overflow-wrap: anywhere;
 }
 .board {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  @apply tw-grid tw-grid-cols-3;
   gap: 16px;
 }
 .lane {
@@ -824,9 +806,8 @@ dialog p {
 }
 .pair,
 .triple {
-  display: grid;
+  @apply tw-grid tw-grid-cols-2;
   gap: 12px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .triple {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1182,6 +1163,7 @@ kbd {
     padding: 10px 12px;
     row-gap: 2px;
   }
+  .full .th > :nth-child(6),
   .full .tr .avatar,
   .full .th > :nth-child(4) {
     display: none;
@@ -1320,5 +1302,27 @@ kbd {
   }
   .triple label:last-child {
     grid-column: auto;
+  }
+}
+
+@tailwind utilities;
+
+@media (max-width: 395px) {
+  dialog .tabs button {
+    font-size: 11px;
+  }
+  dialog footer .grow {
+    display: none;
+  }
+  dialog footer {
+    justify-content: space-between;
+  }
+  .aiinfo {
+    padding: 12px;
+    gap: 8px;
+  }
+  .full .tr b {
+    overflow-wrap: anywhere;
+    max-width: 100%;
   }
 }
