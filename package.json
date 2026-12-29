@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "npm run typecheck && node --test tests/*.test.mjs",
     "test:e2e": "node tests/browser.mjs",
+    "demo": "node demo.mjs",
     "verify:sdk": "node tests/sdk.mjs"
   },
   "dependencies": {

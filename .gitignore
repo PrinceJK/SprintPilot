@@ -8,4 +8,5 @@ next-env.d.ts
 *.log
 .vercel/
 *.mp4
+!docs/SprintPilot.mp4
 test-results/
