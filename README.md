@@ -1,10 +1,12 @@
 # SprintPilot
 
+> **Original prototype.** This branch preserves the browser-based version for comparison. The [Next.js application and walkthrough](https://github.com/PrinceJK/SprintPilot/tree/docs/reviewer-walkthrough) are under review in [the open pull requests](https://github.com/PrinceJK/SprintPilot/pulls). The setup instructions below apply to this prototype.
+
 SprintPilot helps a product manager turn a requirement into a reviewed story and follow it through delivery. It runs in the browser and starts with a fictional mobile checkout sprint. No server database or shared team account is required.
 
 ## Try it in one minute
 
-Open `demo/index.html` in Chrome. Select **Plan with AI → Use example → Use template**. Edit the acceptance criteria, select a draft, then add it to the sprint. Open **Sprint board** and move SP-124 to Done. SP-126 loses its dependency warning. Open **Release notes** to see the change.
+Run `npm install` and `npm run preview`, then open `dist/index.html` in Chrome. Select **Plan with AI → Use example → Use template**. Edit the acceptance criteria, select a draft, then add it to the sprint. Open **Sprint board** and move SP-124 to Done. SP-126 loses its dependency warning. Open **Release notes** to see the change.
 
 This offline path uses deterministic templates, one story per line, up to six lines. It never simulates a live AI response. Press N to add a story or P to open the planner.
 
@@ -27,7 +29,7 @@ npm start
 
 Visit http://127.0.0.1:4173. Run tests with installed Google Chrome. Set CHROME_CHANNEL to msedge to use Edge. Run `node demo.cjs walkthrough.mp4` with FFmpeg available to recreate the silent offline walkthrough.
 
-The optional `npm run preview` command generates a portable HTML preview. When served over HTTP it resolves the SDK via esm.sh. The file version disables sign-in. Use the bundled build for deployment. To preview without installing dependencies, serve the included demo folder over localhost with an existing static server.
+The optional `npm run preview` command generates a portable HTML preview. When served over HTTP it resolves the SDK via esm.sh. The file version disables sign-in. Use the bundled build for deployment.
 
 ## Deployment and verification
 
